@@ -2,8 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  margin: 0;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+/* ─── Base ────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    background-color: #f0f4f8;
+    color: #1e293b;
+  }
+
+  /* Remove default focus ring; rely on brand-colored ring */
+  *:focus {
+    outline: none;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #1565C0;
+    outline-offset: 2px;
+  }
 }
 
+/* ─── Custom Components ───────────────────────────────────── */
+@layer components {
+  /* Reusable branded button styles */
+  .btn-primary {
+    @apply rounded-full bg-brand-blue px-6 py-3 text-sm font-semibold text-white
+           shadow hover:bg-brand-skyblue transition-all hover:-translate-y-0.5 hover:shadow-lg;
+  }
+
+  .btn-outline {
+    @apply rounded-full border-2 border-brand-blue text-brand-blue px-6 py-3 text-sm
+           font-semibold hover:bg-brand-blue hover:text-white transition-all duration-300;
+  }
+
+  /* Section labels */
+  .section-label {
+    @apply text-sm font-semibold uppercase tracking-widest text-brand-blue mb-3;
+  }
+
+  /* Section title */
+  .section-title {
+    @apply font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl;
+  }
+}
+
+/* ─── Utilities ───────────────────────────────────────────── */
+@layer utilities {
+  /* Glassmorphism effect for overlays */
+  .glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Text gradient shorthand */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-blue to-brand-skyblue;
+  }
+}
+
+/* ─── Custom Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f4f8;
+}
+::-webkit-scrollbar-thumb {
+  background: #1565C0;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1a2540;
+}
