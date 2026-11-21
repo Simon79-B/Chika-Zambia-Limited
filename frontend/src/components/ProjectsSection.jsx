@@ -1,4 +1,5 @@
 import { MapPin, CheckCircle, Clock } from "lucide-react";
+import { useNavigation } from "../context/NavigationContext";
 
 const projects = [
   {
@@ -41,6 +42,7 @@ const statusConfig = {
 };
 
 export default function ProjectsSection() {
+  const { navigate } = useNavigation();
   return (
     <section id="projects" className="py-24 sm:py-32 bg-brand-light">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -53,7 +55,7 @@ export default function ProjectsSection() {
             Featured Projects
           </p>
           <p className="mt-6 text-lg leading-8 text-gray-600">
-            A showcase of our workmanship — from residential builds to large-scale civil works across Zambia.
+            A showcase of our workmanship from residential builds to large scale civil works across Zambia.
           </p>
         </div>
 
@@ -112,13 +114,13 @@ export default function ProjectsSection() {
 
         {/* Bottom CTA */}
         <div className="text-center mt-14">
-          <a
-            href="#contact"
+          <button
+            onClick={() => navigate("/enquiries")}
             id="projects-enquire-btn"
-            className="inline-flex items-center gap-2 rounded-full border-2 border-brand-blue text-brand-blue px-8 py-3 text-sm font-semibold hover:bg-brand-blue hover:text-white transition-all duration-300"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-brand-blue text-brand-blue px-8 py-3 text-sm font-semibold hover:bg-brand-blue hover:text-white transition-all duration-300 cursor-pointer"
           >
             Discuss Your Project
-          </a>
+          </button>
         </div>
       </div>
     </section>

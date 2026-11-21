@@ -37,6 +37,10 @@ final class EnquiryController
             return;
         }
 
+        if (!empty($payload['service']) && empty($payload['service_required'])) {
+            $payload['service_required'] = $payload['service'];
+        }
+
         try {
             $id = $this->enquiryModel->create($payload);
             http_response_code(201);

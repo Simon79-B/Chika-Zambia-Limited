@@ -1,6 +1,8 @@
 import { ArrowRight } from "lucide-react";
+import { useNavigation } from "../context/NavigationContext";
 
 export default function Hero() {
+  const { navigate } = useNavigation();
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-brand-dark">
       {/* Background Image with Overlay */}
@@ -57,13 +59,14 @@ export default function Hero() {
           >
             View Our Work
           </a>
-          <a
-            href="#contact"
+          <button
+            onClick={() => navigate("/enquiries")}
             id="hero-contact-btn"
-            className="group flex items-center gap-2 rounded-full border border-white/30 px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10 hover:border-white/60 transition-all"
+            className="group flex items-center gap-2 rounded-full border border-white/30 px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10 hover:border-white/60 transition-all cursor-pointer"
           >
-            Contact Us <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
+            <span>Request an Enquiry</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </button>
         </div>
 
         {/* Stats strip */}

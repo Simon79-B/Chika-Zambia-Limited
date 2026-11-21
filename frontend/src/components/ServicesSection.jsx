@@ -1,4 +1,5 @@
 import { Building2, HardHat, Wrench, ChevronRight } from "lucide-react";
+import { useNavigation } from "../context/NavigationContext";
 
 const services = [
   {
@@ -25,6 +26,7 @@ const services = [
 ];
 
 export default function ServicesSection() {
+  const { navigate } = useNavigation();
   return (
     <section id="services" className="bg-brand-light py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -38,7 +40,7 @@ export default function ServicesSection() {
           </p>
           <p className="mt-6 text-lg leading-8 text-gray-600">
             From initial planning through to final handover, we provide comprehensive
-            construction services across Zambia — bridging the gap between dreams and reality.
+            construction services across Zambia bridging the gap between dreams and reality.
           </p>
         </div>
 
@@ -65,12 +67,13 @@ export default function ServicesSection() {
                   <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-gray-600">
                     <p className="flex-auto">{service.description}</p>
                     <p className="mt-6">
-                      <a
-                        href="#contact"
-                        className="text-sm font-semibold leading-6 text-brand-blue flex items-center gap-1 hover:text-brand-navy transition-colors"
+                      <button
+                        onClick={() => navigate("/enquiries")}
+                        className="text-sm font-semibold leading-6 text-brand-blue flex items-center gap-1 hover:text-brand-navy transition-colors cursor-pointer"
                       >
-                        Enquire now <ChevronRight className="w-4 h-4" />
-                      </a>
+                        <span>Enquire now</span>
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
                     </p>
                   </dd>
                 </div>

@@ -9,10 +9,18 @@ export async function apiRequest(path, options = {}) {
     ...options
   });
 
-  if (!response.ok) {
-    throw new Error(`API request failed with status ${response.status}`);
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    data = null;
   }
 
-  return response.json();
+  if (!response.ok) {
+    const errorMsg = data?.error || `API request failed with status ${response.status}`;
+    throw new Error(errorMsg);
+  }
+
+  return data;
 }
 

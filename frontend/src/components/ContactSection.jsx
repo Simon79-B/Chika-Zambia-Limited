@@ -100,7 +100,7 @@ export default function ContactSection() {
             <div className="rounded-xl bg-gradient-to-br from-brand-navy to-brand-blue p-6 text-white">
               <p className="font-display font-bold text-lg mb-2">Bridging the Gap</p>
               <p className="text-sm text-blue-100 leading-relaxed">
-                Between Dreams and Reality — Chika Zambia Limited delivers the highest-quality
+                Between Dreams and Reality Chika Zambia Limited delivers the highest quality
                 construction workmanship for successful projects.
               </p>
             </div>
@@ -193,7 +193,7 @@ export default function ContactSection() {
                   id="message"
                   rows={5}
                   required
-                  placeholder="Tell us about your project — location, size, timeline..."
+                  placeholder="Tell us about your project location, size, timeline..."
                   value={formData.message}
                   onChange={handleChange}
                   className={`${inputClass} resize-none`}

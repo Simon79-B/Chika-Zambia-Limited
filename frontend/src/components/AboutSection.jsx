@@ -1,6 +1,8 @@
 import { Eye, Target, CheckCircle } from "lucide-react";
+import { useNavigation } from "../context/NavigationContext";
 
 export default function AboutSection() {
+  const { navigate } = useNavigation();
   return (
     <section id="about" className="py-24 sm:py-32 bg-white">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -31,7 +33,7 @@ export default function AboutSection() {
               </div>
               <p className="text-gray-600 leading-relaxed">
                 Chika Zambia Limited's vision is to be the <strong className="text-brand-navy">company of choice</strong> for
-                value-minded clients by virtue of bridging that important gap between dreams and reality.
+                value minded clients by virtue of bridging that important gap between dreams and reality.
               </p>
             </div>
 
@@ -48,7 +50,7 @@ export default function AboutSection() {
               </div>
               <p className="text-gray-600 leading-relaxed">
                 Chika Zambia Limited's mission is to provide the{" "}
-                <strong className="text-brand-navy">highest-quality construction workmanship</strong> possible to deliver
+                <strong className="text-brand-navy">highest quality construction workmanship</strong> possible to deliver
                 successful projects.
               </p>
             </div>
@@ -76,13 +78,13 @@ export default function AboutSection() {
 
             {/* CTA */}
             <div className="mt-10">
-              <a
-                href="#contact"
+              <button
+                onClick={() => navigate("/enquiries")}
                 id="about-cta"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-navy px-7 py-3 text-sm font-semibold text-white shadow hover:bg-brand-blue transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-navy px-7 py-3 text-sm font-semibold text-white shadow hover:bg-brand-blue transition-all hover:-translate-y-0.5 hover:shadow-lg cursor-pointer"
               >
                 Start Your Project
-              </a>
+              </button>
             </div>
           </div>
         </div>
